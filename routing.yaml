@@ -88,6 +88,13 @@ proxy-groups:
   - DIRECT
   include-all-proxies: true
 rule-providers:
+  category-ads-all:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: "./ruleset/tower-category-ads-all.mrs"
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.mrs
   openai:
     type: http
     behavior: domain
@@ -2089,6 +2096,7 @@ rules:
 - "IP-CIDR,173.194.175.188/32,\U0001F4E2 谷歌FCM,no-resolve"
 - "IP-CIDR,173.194.218.188/32,\U0001F4E2 谷歌FCM,no-resolve"
 - "IP-CIDR,209.85.233.188/32,\U0001F4E2 谷歌FCM,no-resolve"
+- "RULE-SET,category-ads-all,\U0001F6D1 全球拦截"
 - "RULE-SET,openai,\U0001F916 AI 服务"
 - "RULE-SET,anthropic,\U0001F916 AI 服务"
 - "RULE-SET,google-gemini,\U0001F916 AI 服务"
