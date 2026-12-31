@@ -3,8 +3,19 @@ proxy-groups:
 - include-all-proxies: true
   name: "\U0001F680 节点选择"
   proxies:
+  - "\U0001F6DF 故障转移"
   - DIRECT
   type: select
+- name: "\U0001F6DF 故障转移"
+  type: fallback
+  include-all-proxies: true
+  filter: "^(【主用】[Vv][Ll][Ee][Ss][Ss].*|【备用】[Hh]ysteria2.*|【自建】.*(澳大利亚|澳洲|\U0001F1E6\U0001F1FA).*|机场-\U0001F1FA\U0001F1F8美国凤凰城专线-0[.]1倍率)$"
+  empty-fallback: REJECT
+  url: https://www.gstatic.com/generate_204
+  interval: 180
+  timeout: 5000
+  lazy: true
+  expected-status: '204'
 - include-all-proxies: true
   name: "\U0001F30D 国外媒体"
   proxies:
@@ -239,7 +250,35 @@ rules:
 - "DOMAIN-SUFFIX,tradingview.com,\U0001F680 节点选择"
 - "DOMAIN-SUFFIX,pubmed.ncbi.nlm.nih.gov,\U0001F4DA 学术科研"
 - "DOMAIN-SUFFIX,pmc.ncbi.nlm.nih.gov,\U0001F4DA 学术科研"
-- "DOMAIN-SUFFIX,scholar.google.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,scholar.google.com,\U0001F680 节点选择"
+- "DOMAIN-SUFFIX,ncbi.nlm.nih.gov,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,europepmc.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,webofscience.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,webofknowledge.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,scopus.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,semanticscholar.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,elsevier.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,sciencedirect.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,sciencedirectassets.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,springer.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,springernature.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,springerlink.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,wiley.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,nature.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,lww.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,thespinejournalonline.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,jbjs.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,zotero.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,endnote.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,doi.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,crossref.org,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,editorialmanager.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,manuscriptcentral.com,\U0001F4DA 学术科研"
+- "DOMAIN-SUFFIX,scholarone.com,\U0001F4DA 学术科研"
+- DOMAIN-SUFFIX,cnki.net,DIRECT
+- DOMAIN-SUFFIX,cnki.com.cn,DIRECT
+- DOMAIN-SUFFIX,wanfangdata.com.cn,DIRECT
+- DOMAIN-SUFFIX,cqvip.com,DIRECT
 - "DOMAIN,token-api.metaswap.codefi.network,\U0001F9E9 Crypto"
 - "DOMAIN-SUFFIX,1inch.io,\U0001F9E9 Crypto"
 - "DOMAIN-SUFFIX,1ml.com,\U0001F9E9 Crypto"
