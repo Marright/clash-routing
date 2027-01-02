@@ -6,16 +6,30 @@ proxy-groups:
   - "\U0001F6DF 故障转移"
   - DIRECT
   type: select
-- name: "\U0001F6DF 故障转移"
-  type: fallback
+- type: fallback
   include-all-proxies: true
-  filter: "^(【主用】[Vv][Ll][Ee][Ss][Ss].*|【备用】[Hh]ysteria2.*|【自建】.*(澳大利亚|澳洲|\U0001F1E6\U0001F1FA).*|机场-\U0001F1FA\U0001F1F8美国凤凰城专线-0[.]1倍率)$"
   empty-fallback: REJECT
   url: https://www.gstatic.com/generate_204
-  interval: 180
-  timeout: 5000
+  interval: 60
+  timeout: 2500
   lazy: true
   expected-status: '204'
+  name: "\U0001F6DF 故障转移"
+  proxies:
+  - 主线路优先
+  filter: "^\U0001F1EF\U0001F1F5 应急路线$|^\U0001F1FA\U0001F1F8 应急路线$"
+- type: fallback
+  include-all-proxies: true
+  empty-fallback: REJECT
+  url: https://www.gstatic.com/generate_204
+  interval: 60
+  timeout: 2500
+  lazy: true
+  expected-status: '204'
+  name: 主线路优先
+  hidden: true
+  filter: "^(【主用】[Vv][Ll][Ee][Ss][Ss].*|【备用】[Hh]ysteria2.*|【自建】.*(澳大利亚|澳洲|\U0001F1E6\U0001F1FA).*|机场-\U0001F1FA\U0001F1F8美国凤凰城专线-0[.]1倍率|\U0001F1F8\U0001F1EC
+    应急路线)$"
 - include-all-proxies: true
   name: "\U0001F30D 国外媒体"
   proxies:
